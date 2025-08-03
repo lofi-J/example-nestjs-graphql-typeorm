@@ -1,0 +1,23 @@
+overwrite: true
+schema:
+  - 'http://localhost:3001/graphql':
+      headers:
+        Content-Type: application/json
+documents:
+  - 'src/**/*.graphql'
+  - 'src/**/*.gql'
+  - 'src/**/*.ts'
+  - 'src/**/*.tsx'
+generates:
+  src/generated/graphql.ts:
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
+      - 'typescript-react-apollo'
+    config:
+      withHooks: true
+      withComponent: false
+      withHOC: false
+      skipTypename: false
+      exportFragmentSpreadSubTypes: true
+      dedupeFragments: true

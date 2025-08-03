@@ -1,0 +1,20 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  id: ID!
+  real_name: String
+  email: String
+  phone_number: String
+  thumbnail_url: String
+}
+
+type Query {
+  getAllUsers: [User!]!
+  getUserByRealName(real_name: String!): User
+}
+
+type Mutation {
+  createUser(email: String!, real_name: String!, phone_number: String!, thumbnail_url: String!): User!
+}
